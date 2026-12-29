@@ -95,6 +95,13 @@
             "matchPackageNames": ["@swc/core", "@swc/jest", "swc-loader"],
             "groupName": "swc",
             "groupSlug": "swc"
+        },
+        {
+            "description": "Renovate installs an override's new version as a direct dependency, which npm rejects with EOVERRIDE and which blocks the whole update PR. Lock file maintenance still updates minimatch. Remove this rule together with the root override.",
+            "matchManagers": ["npm"],
+            "matchDepTypes": ["overrides"],
+            "matchPackageNames": ["minimatch"],
+            "enabled": false
         }
     ]
 }
